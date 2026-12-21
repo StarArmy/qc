@@ -32,7 +32,7 @@ class action_plugin_qc_ajax extends ActionPlugin
      */
     public function ajax(Event $event, $param)
     {
-        if (substr($event->data, 0, 10) != 'plugin_qc_') return;
+        if (!str_starts_with($event->data, 'plugin_qc_')) return;
         $event->preventDefault();
         $event->stopPropagation();
         global $INPUT;
