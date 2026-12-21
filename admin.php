@@ -46,11 +46,11 @@ class admin_plugin_qc extends AdminPlugin
 
         switch ($_REQUEST['pluginqc']['order']) {
             case 'fixme':
-                uasort($this->data, [$this, 'sortFixme']);
+                uasort($this->data, $this->sortFixme(...));
                 $this->order = 'fixme';
                 break;
             default:
-                uasort($this->data, [$this, 'sortQuality']);
+                uasort($this->data, $this->sortQuality(...));
                 $this->order = 'quality';
         }
     }
